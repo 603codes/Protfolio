@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sulav Poudel - full stack developer. Skills, projects and contributions."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="https://cdn.simpleicons.org/github" type="image/x-icon" />
+    <title>Sulav Poudel</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: #fff;
+        --foreground: #000;
+        --muted: #555;
+        --line: #d5d5d5;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --background: #000;
+          --foreground: #fff;
+          --muted: #aaa;
+          --line: #333;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--background);
+        color: var(--foreground);
+        font-family: Georgia, "Times New Roman", serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0 24px;
+      }
+
+      main {
+        margin: 0 auto;
+        width: min(100%, 680px);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--foreground);
+        outline-offset: 5px;
+      }
+
+      /* Hero */
+      .hero {
+        align-items: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .portrait {
+        border: 2px solid var(--foreground);
+        box-shadow:
+          0 0 0 10px var(--background),
+          0 0 0 11px var(--line);
+        border-radius: 50%;
+        display: block;
+        height: 240px;
+        margin: 0 auto 36px;
+        object-fit: cover;
+        width: 240px;
+      }
+
+      h1 {
+        font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+        font-size: clamp(1.75rem, 8.5vw, 4.25rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+        margin: 0;
+        white-space: nowrap;
+      }
+
+      h1 .initial {
+        display: inline-block;
+        font-size: 1.15em;
+        line-height: 0.8;
+      }
+
+      .rule {
+        align-items: center;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin: 24px auto 0;
+        width: min(100%, 300px);
+      }
+
+      .rule::before,
+      .rule::after {
+        background: var(--foreground);
+        content: "";
+        height: 1px;
+        width: 100%;
+      }
+
+      .rule span {
+        font-size: 0.7rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .socials {
+        border-bottom: 1px solid var(--line);
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 30px;
+        justify-content: center;
+        margin: 30px auto 0;
+        padding: 18px 0;
+        width: min(100%, 500px);
+      }
+
+      .socials a {
+        align-items: center;
+        display: inline-flex;
+        height: 36px;
+        justify-content: center;
+        transition: transform 160ms ease;
+        width: 36px;
+      }
+
+      .socials a:hover {
+        transform: translateY(-3px);
+      }
+
+      .socials img {
+        height: 25px;
+        width: 25px;
+      }
+
+      .socials img.linkedin {
+        filter: brightness(0) saturate(100%) invert(29%) sepia(99%)
+          saturate(1157%) hue-rotate(177deg) brightness(89%) contrast(101%);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .mono {
+          filter: invert(1);
+        }
+      }
+
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        font-family: "Courier New", monospace;
+        font-size: 0.75rem;
+        gap: 22px;
+        justify-content: center;
+        letter-spacing: 0.18em;
+        margin: 28px 0 0;
+        text-transform: uppercase;
+      }
+
+      .nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+
+      .nav a:hover {
+        color: var(--foreground);
+      }
+
+      /* Sections */
+      section {
+        border-top: 1px solid var(--line);
+        padding: 64px 0;
+      }
+
+      h2 {
+        font-family: "Courier New", monospace;
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0.18em;
+        margin: 0 0 28px;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      h2 strong {
+        font-weight: 400;
+      }
+
+      h2 span {
+        color: var(--muted);
+      }
+
+      .about p {
+        font-size: 1.05rem;
+        margin: 0 0 16px;
+      }
+
+      .skills ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .skills li {
+        align-items: center;
+        border: 1px solid var(--line);
+        display: inline-flex;
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+        gap: 8px;
+        padding: 8px 14px;
+      }
+
+      .skills img {
+        height: 16px;
+        width: 16px;
+      }
+
+      .projects {
+        display: grid;
+        gap: 0;
+      }
+
+      .project {
+        border-bottom: 1px solid var(--line);
+        padding: 24px 0;
+      }
+
+      .project:first-of-type {
+        border-top: 1px solid var(--line);
+      }
+
+      .project-head {
+        align-items: baseline;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        justify-content: space-between;
+      }
+
+      .project h3 {
+        font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+
+      .project .tag {
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .project p {
+        margin: 10px 0 12px;
+      }
+
+      .stack {
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.8rem;
+      }
+
+      .links {
+        display: flex;
+        gap: 18px;
+        margin-top: 12px;
+      }
+
+      .links a {
+        font-family: "Courier New", monospace;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .links a::after {
+        content: " \2197";
+      }
+
+      .links a:hover {
+        text-decoration: underline;
+      }
+
+      .contact {
+        text-align: center;
+      }
+
+      .contact p {
+        margin: 0 0 20px;
+      }
+
+      .contact .button {
+        border: 1px solid var(--foreground);
+        display: inline-block;
+        font-family: "Courier New", monospace;
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        padding: 12px 22px;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition:
+          background 160ms ease,
+          color 160ms ease;
+      }
+
+      .contact .button:hover {
+        background: var(--foreground);
+        color: var(--background);
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-family: "Courier New", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        padding: 28px 0 40px;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 420px) {
+        .portrait {
+          height: 200px;
+          width: 200px;
+        }
+
+        .socials {
+          gap: 20px;
+        }
+
+        .nav {
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <img class="portrait" src="me.jpg" alt="Sulav Poudel" />
+        <h1>
+          <span class="initial">S</span>ULAV <span class="initial">P</span>OUDEL
+        </h1>
+        <div class="rule"><span>Full Stack Developer</span></div>
+        <nav class="socials" aria-label="Social links">
+          <a
+            href="https://github.com/603codes"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noreferrer"
+            ><img class="mono" src="https://cdn.simpleicons.org/github" alt=""
+          /></a>
+          <a
+            href="https://www.facebook.com/sulavpdl"
+            aria-label="Facebook"
+            target="_blank"
+            rel="noreferrer"
+            ><img src="https://cdn.simpleicons.org/facebook/1877F2" alt=""
+          /></a>
+          <a
+            href="https://www.instagram.com/iota603"
+            aria-label="Instagram"
+            target="_blank"
+            rel="noreferrer"
+            ><img src="https://cdn.simpleicons.org/instagram/E4405F" alt=""
+          /></a>
+          <a
+            href="https://www.linkedin.com/in/sulav-poudel-184880394/"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noreferrer"
+            ><img
+              class="linkedin"
+              src="https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/linkedin.svg"
+              alt=""
+          /></a>
+        </nav>
+        <nav class="nav" aria-label="Sections">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <section id="about" class="about">
+        <h2><strong>About</strong> <span>/ me</span></h2>
+        <p>
+          I'm a full stack developer who likes turning ideas into working
+          products, from the database and API all the way to the interface
+          people actually click on.
+        </p>
+        <p>
+          I enjoy digging into new technologies, and I'm always looking for the
+          next thing to learn and build. Ask me about new technologies, web
+          development and inventions. I'm open to collaborations, ideas and
+          interesting projects.
+        </p>
+      </section>
+
+      <section id="skills" class="skills">
+        <h2><strong>Skills</strong> <span>/ tech stack</span></h2>
+        <ul>
+          <li><img src="https://cdn.simpleicons.org/html5/E34F26" alt="" />HTML5</li>
+          <li><img src="https://cdn.simpleicons.org/css/1572B6" alt="" />CSS3</li>
+          <li><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="" />JavaScript</li>
+          <li><img src="https://cdn.simpleicons.org/react/61DAFB" alt="" />React</li>
+          <li><img src="https://cdn.simpleicons.org/nodedotjs/339933" alt="" />Node.js</li>
+          <li><img class="mono" src="https://cdn.simpleicons.org/express" alt="" />Express</li>
+          <li><img src="https://cdn.simpleicons.org/mongodb/47A248" alt="" />MongoDB</li>
+          <li><img src="https://cdn.simpleicons.org/c/A8B9CC" alt="" />C</li>
+          <li><img src="https://cdn.simpleicons.org/git/F05032" alt="" />Git</li>
+        </ul>
+      </section>
+
+      <section id="projects">
+        <h2><strong>Projects</strong> <span>/ contributions</span></h2>
+        <div class="projects">
+          <article class="project">
+            <div class="project-head">
+              <h3>FundMyVision</h3>
+              <span class="tag">PCPS Hackathon</span>
+            </div>
+            <p>
+              A funding platform that connects businesses with investors, so
+              investors can directly back the vision of the businesses they
+              believe in.
+            </p>
+            <div class="stack">HTML · CSS · JavaScript · Python</div>
+            <div class="links">
+              <a href="https://github.com/Sushan2589/FundMyVision" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3>GameEdu</h3>
+              <span class="tag">BNKS Hackathon</span>
+            </div>
+            <p>
+              An interactive learning platform with game-inspired courses,
+              hands-on projects and a community. I built the landing page and
+              the login / registration experience.
+            </p>
+            <div class="stack">Next.js · React · CSS</div>
+            <div class="links">
+              <a href="https://github.com/Sangam067/Team-Aparichit-BNKS-Hackathon" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3>SODEC Website</h3>
+              <span class="tag">Website</span>
+            </div>
+            <p>
+              The official website for SODEC, built collaboratively with the
+              team.
+            </p>
+            <div class="stack">HTML · CSS · JavaScript</div>
+            <div class="links">
+              <a href="https://github.com/Tushar1326/Sodec-Website" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-head">
+              <h3>Vidya</h3>
+              <span class="tag">Website</span>
+            </div>
+            <p>
+              An education platform for Nepal. I contributed the news section
+              and banner, initiatives section, splash screen animation and
+              admin-managed homepage content.
+            </p>
+            <div class="stack">Next.js · TypeScript · Python</div>
+            <div class="links">
+              <a href="https://www.vidyanepal.tech" target="_blank" rel="noreferrer">Live</a>
+              <a href="https://github.com/Sushan2589/Vidya" target="_blank" rel="noreferrer">Code</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2><strong>Contact</strong> <span>/ let's connect</span></h2>
+        <p>Got an idea, a project, or just want to talk tech? Reach out.</p>
+        <a
+          class="button"
+          href="https://www.linkedin.com/in/sulav-poudel-184880394/"
+          target="_blank"
+          rel="noreferrer"
+          >Message on LinkedIn</a
+        >
+      </section>
+
+      <footer>&copy; <span id="year">2026</span> Sulav Poudel</footer>
+    </main>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
