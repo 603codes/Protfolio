@@ -10,22 +10,82 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="https://cdn.simpleicons.org/github" type="image/x-icon" />
     <title>Sulav Poudel</title>
+    <script>
+      // Apply saved theme (or system preference) before paint to avoid a flash.
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var dark = saved
+          ? saved === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
     <style>
       :root {
-        color-scheme: light dark;
+        color-scheme: light;
         --background: #fff;
         --foreground: #000;
         --muted: #555;
         --line: #d5d5d5;
       }
 
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --background: #000;
-          --foreground: #fff;
-          --muted: #aaa;
-          --line: #333;
-        }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --background: #000;
+        --foreground: #fff;
+        --muted: #aaa;
+        --line: #333;
+      }
+
+      body {
+        transition:
+          background 200ms ease,
+          color 200ms ease;
+      }
+
+      .theme-toggle {
+        align-items: center;
+        background: var(--background);
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--foreground);
+        cursor: pointer;
+        display: inline-flex;
+        height: 42px;
+        justify-content: center;
+        padding: 0;
+        position: fixed;
+        right: 20px;
+        top: 20px;
+        transition:
+          border-color 160ms ease,
+          transform 160ms ease;
+        width: 42px;
+        z-index: 10;
+      }
+
+      .theme-toggle:hover {
+        border-color: var(--foreground);
+        transform: rotate(15deg);
+      }
+
+      .theme-toggle:focus-visible {
+        outline: 2px solid var(--foreground);
+        outline-offset: 3px;
+      }
+
+      .theme-toggle svg {
+        height: 18px;
+        width: 18px;
+      }
+
+      .theme-toggle .sun,
+      :root[data-theme="dark"] .theme-toggle .moon {
+        display: none;
+      }
+
+      :root[data-theme="dark"] .theme-toggle .sun {
+        display: block;
       }
 
       * {
@@ -157,10 +217,8 @@
           saturate(1157%) hue-rotate(177deg) brightness(89%) contrast(101%);
       }
 
-      @media (prefers-color-scheme: dark) {
-        .mono {
-          filter: invert(1);
-        }
+      :root[data-theme="dark"] .mono {
+        filter: invert(1);
       }
 
       .nav {
@@ -362,6 +420,10 @@
     </style>
   </head>
   <body>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" /></svg>
+    </button>
     <main>
       <header class="hero">
         <img class="portrait" src="me.jpg" alt="Sulav Poudel" />
@@ -525,6 +587,24 @@
     </main>
     <script>
       document.getElementById("year").textContent = new Date().getFullYear();
+
+      var toggle = document.getElementById("theme-toggle");
+      function syncToggle() {
+        var dark = document.documentElement.dataset.theme === "dark";
+        toggle.setAttribute("aria-pressed", String(dark));
+        toggle.setAttribute(
+          "aria-label",
+          dark ? "Switch to light mode" : "Switch to dark mode"
+        );
+      }
+      toggle.addEventListener("click", function () {
+        var next =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem("theme", next);
+        syncToggle();
+      });
+      syncToggle();
     </script>
   </body>
 </html>
